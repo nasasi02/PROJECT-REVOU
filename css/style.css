@@ -1,0 +1,167 @@
+:root {
+  --primary: #4f46e5;
+  --secondary: #6366f1;
+  --bg: linear-gradient(135deg, #c7d2fe 0%, #e0e7ff 35%, #ede9fe 100%);
+  --text: #111827;
+  --danger: #ef4444;
+  --radius: 14px;
+}
+
+/* === BODY === */
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* === HEADER === */
+h1 {
+  color: var(--primary);
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 25px;
+}
+
+/* === CARD UTAMA === */
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 25px 30px;
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.12);
+  border: 1px solid rgba(79, 70, 229, 0.15);
+  margin-bottom: 25px;
+  width: 90%;
+  max-width: 850px;
+  transition: 0.3s ease;
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.card:hover {
+  box-shadow: 0 12px 35px rgba(66, 62, 145, 0.25),
+              0 0 18px rgba(124, 106, 255, 0.18);
+  transform: translateY(-4px);
+}
+
+/* === FORM & INPUT === */
+.form-row, .control {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+input, select, button {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  transition: 0.25s ease;
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+  outline: none;
+}
+
+/* === BUTTON === */
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#add-btn {
+  background: var(--primary);
+  color: #f096f5;
+  border: none;
+}
+
+#add-btn:hover {
+  background: var(--secondary);
+}
+
+.secondary {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.secondary:hover {
+  background: #e8ebe5;
+}
+
+/* === TODO LIST === */
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+.todo-item {
+  background: #f5f77e;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.10);
+  transition: all 0.3s ease;
+  animation: fadeSlideIn 0.4s ease forwards;
+}
+
+.todo-item:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25),
+              0 0 20px rgba(124, 106, 255, 0.15);
+}
+
+/* === BUTTON DELETE === */
+.todo-item button {
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.todo-item button:hover {
+  background: #dc2626;
+}
+
+/* === ANIMASI === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+.todo-item.fade-out {
+  animation: fadeOut 0.35s ease forwards;
+}
+
+/* === RESPONSIF === */
+@media (max-width: 600px) {
+  .card { padding: 20px; }
+}

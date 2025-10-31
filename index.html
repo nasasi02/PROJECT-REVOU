@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📋 To-Do List - Mini Project</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- <button id="theme-toggle" class="theme-btn">🌙 Dark Mode</button> -->
+
+  <main class="container">
+    <header>
+      <h1>⋆. 𐙚 ̊˚To-Do List ⋆𐙚 ̊.</h1>
+    
+      <p class="subtitle">Tambah, filter, dan hapus tugas — simpan otomatis di browser.</p>
+    </header>
+
+    <!-- Form input -->
+    <section class="card form-card">
+      <form id="todo-form" novalidate>
+        <div class="form-row">
+          <label for="task-input">Tugas</label>
+          <input id="task-input" name="task" type="text" placeholder="Contoh: list matakuliah" required />
+        </div>
+
+        <div class="form-row">
+          <label for="date-input">Tanggal</label>
+          <input id="date-input" name="date" type="date" required />
+        </div>
+
+        <div class="form-actions">
+          <button id="add-btn" type="submit">Tambah</button>
+          <button id="clear-all" type="button" class="secondary">Hapus Semua</button>
+        </div>
+
+        <p id="form-error" class="error" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Filter & search -->
+    <section class="card controls-card">
+      <div class="controls">
+        <div class="control">
+          <label for="filter-select">Filter</label>
+          <select id="filter-select">
+            <option value="all">Semua</option>
+            <option value="pending">Belum Selesai</option>
+            <option value="done">Selesai</option>
+            <option value="today">Hari Ini</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="sort-select">Urut</label>
+          <select id="sort-select">
+            <option value="date-asc">Tanggal ↑</option>
+            <option value="date-desc">Tanggal ↓</option>
+            <option value="created-desc">Terbaru</option>
+            <option value="created-asc">Terlama</option>
+          </select>
+        </div>
+
+        <div class="control search">
+          <label for="search-input">Cari</label>
+          <input id="search-input" type="search" placeholder="Cari judul tugas..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- List display -->
+    <section class="card list-card" aria-live="polite">
+      <h2>Daftar Tugas</h2>
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-msg" class="muted">Belum ada tugas. Tambah tugas menggunakan form di atas.</p>
+    </section>
+
+
+  <script src="js/script.js"></script>
+</body>
+</html>
